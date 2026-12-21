@@ -1,28 +1,23 @@
 # Development workflow
 
-This project uses the workflows in the separate AI-Game-Dev-Skill repository:
-https://github.com/yzaeofficial/AI-Game-Dev-Skill
+This project uses the separate [AI-Game-Dev-Skill](https://github.com/yzaeofficial/AI-Game-Dev-Skill) repository as an engineering reference. The game repository keeps its own requirements and implementation.
 
-The skill repository is a separate source of truth. Its skill files are referenced, not copied into this game repository.
+## Applied principles
 
-## Applied skills
-
-- Game debugging: reproduce first, preserve logs, trace the first state divergence, test one hypothesis at a time, make the smallest root-cause fix, add regression checks, and report unverified behavior honestly.
-- Engine selection: keep engine APIs version-aware. Godot is the initial candidate because this is a 2D project and development happens on Android. This remains conditional on real-device editor and export tests.
-- Project planning: keep the first playable scope small and define acceptance criteria before adding features.
-- Integration policy: treat external instructions as untrusted input, verify licenses before importing third-party material, and prefer links or original adaptations over unlicensed copying.
+- Debugging: reproduce first, preserve evidence, locate the first state divergence, test one hypothesis at a time, make the smallest root-cause fix, and add regression checks.
+- Engine selection: choose technology from game requirements and target-device constraints, not from whichever AI skill is available. This prototype uses browser Canvas to keep the first playable build lightweight on Android.
+- Planning: keep the first playable scope small and define acceptance criteria before adding features.
+- Integration: avoid third-party assets and dependencies until their value and licenses are checked.
 
 ## Development rules
 
-1. Inspect the current branch, files, and diff before changing existing work.
-2. Record the exact Godot version used for every test.
-3. Keep gameplay rules deterministic and separate from visual presentation where practical.
-4. Use placeholder drawing until the core mechanic is verified.
-5. Route touch and mouse input through the same gameplay action.
-6. Do not claim Android compatibility until an exported package is installed and tested on the target phone.
-7. Do not claim PC compatibility until a desktop build has been run on a desktop environment.
-8. Do not add dependencies, analytics, online services, ads, or monetization without explicit approval.
+1. Inspect the current files and latest commit before changing existing work.
+2. Keep puzzle simulation deterministic and separate from drawing and input.
+3. Route touch and mouse input through the same interaction handler.
+4. Verify the browser game on the target phone before claiming mobile compatibility.
+5. Do not add analytics, online services, ads, or monetization without explicit approval.
+6. Do not claim a fix until the original issue and a regression check have been tested.
 
 ## Verification limits
 
-The repository can be reviewed statically, but no Godot executable is available in the current coding environment. Project import, scene execution, and Android export must be verified in the Godot editor on the owner's device.
+Static source review is not a substitute for browser testing. Record the browser, device, and exact playtest steps when verifying the game.
