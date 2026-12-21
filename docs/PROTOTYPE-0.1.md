@@ -1,42 +1,43 @@
-# Prototype 0.1
+# TIDEGLASS Prototype 0.1
 
 ## Goal
 
-Validate the light-routing mechanic with one small puzzle before adding progression, production art, audio, or menus.
+Validate one compact harbor-routing puzzle on a phone-sized screen before adding levels, progression, production art, audio, or menus.
 
 ## Rules
 
-- The board is 7 by 7.
-- Light starts at the left side and travels horizontally.
-- Each mirror turns the beam by 90 degrees.
-- A blocked tile stops the beam.
-- The puzzle is solved when the beam reaches the receiver.
-- Tap or click a mirror to rotate it.
-- Reset restores the original arrangement.
+- The board is 7 × 7.
+- The current enters from the left and begins moving east.
+- Each gate bends the current by 90 degrees.
+- The rock blocks the current.
+- The puzzle is solved when the current reaches the dock.
+- Tap or click a gate to rotate it.
+- Reset restores the starting arrangement.
 
-## Intended solution
+## Initial board
 
-The required mirror orientations in order from source to receiver are:
-
-1. First mirror: slash.
-2. Second mirror: slash.
-3. Third mirror: backslash.
-4. Fourth mirror: backslash.
-
-The starting board differs from the solution so the player must interact with the mirrors.
+The gate cells are (2,3), (2,1), (5,1), and (5,3). The rock is at (4,3), the current source is at (0,3), and the dock is at (6,3).
 
 ## Acceptance checklist
 
-- [ ] Project imports in the selected Godot 4 version.
-- [ ] Main scene starts without script errors.
-- [ ] All four mirrors respond to touch and mouse.
-- [ ] Beam changes direction after each mirror rotation.
-- [ ] Initial board is not solved.
-- [ ] Intended arrangement activates the receiver.
-- [ ] Reset restores the initial arrangement.
-- [ ] Board remains usable at the target phone resolution.
-- [ ] Android export installs and launches on the target device.
+- [ ] Initial arrangement is not solved.
+- [ ] The intended gate arrangement reaches the dock.
+- [ ] Each gate responds to touch and mouse.
+- [ ] The current visibly changes direction after a gate rotates.
+- [ ] The rock blocks the current.
+- [ ] Reset restores the initial gate arrangement.
+- [ ] The canvas remains legible and tappable on a narrow phone screen.
+- [ ] No console errors occur during a complete playthrough.
+- [ ] Vercel production deployment serves the updated game.
+
+## Intended solution
+
+The gate orientations in order from source to dock are:
+1. First gate: slash.
+2. Second gate: slash.
+3. Third gate: backslash.
+4. Fourth gate: backslash.
 
 ## Known limitations
 
-One level only; placeholder vector drawing; no save data, audio, animation, level selection, or accessibility settings. The project has not yet been run in Godot or on Android.
+One puzzle only. The game currently uses simple vector-style Canvas drawing and has no save data, audio, animation, level selection, or accessibility settings. Runtime verification must be completed in a browser on the target phone.
