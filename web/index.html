@@ -3,40 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101923">
-  <meta name="description" content="Restore the lantern network in Lantern Relay, a light-routing puzzle.">
-  <title>Lantern Relay</title>
+  <meta name="theme-color" content="#10242b">
+  <meta name="description" content="TIDEGLASS is a harbor puzzle about turning gates and guiding the current home.">
+  <title>TIDEGLASS — Harbor Puzzle</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./game.js" defer></script>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="wordmark" href="./" aria-label="Lantern Relay home"><span class="brand-mark">✦</span> LANTERN RELAY</a>
-      <span class="chapter">FIELD TEST · 01</span>
+      <a class="wordmark" href="./" aria-label="TIDEGLASS home">TIDEGLASS</a>
+      <span class="edition">HARBOR STUDY · 01</span>
     </header>
-    <section class="intro" aria-labelledby="game-title">
-      <p class="eyebrow">A LIGHT-ROUTING PUZZLE</p>
-      <h1 id="game-title">Bring the signal home.</h1>
-      <p class="subtitle">Turn the mirrors. Find the path. Restore the lantern.</p>
+    <section class="intro">
+      <p class="eyebrow">A CURRENT-ROUTING PUZZLE</p>
+      <h1>Every tide finds a way.</h1>
+      <p class="subtitle">Turn the harbor gates. Guide the cargo boat home.</p>
     </section>
-    <section class="game-panel" aria-label="Puzzle game">
+    <section class="game-panel" aria-label="Tideglass puzzle">
       <div class="panel-head">
-        <div><span class="eyebrow">CURRENT PUZZLE</span><h2>Across the dark</h2></div>
-        <span class="level-tag">01 / 10</span>
+        <div><span class="eyebrow">HARBOR ROUTE</span><h2>The quiet inlet</h2></div>
+        <span class="level-tag">PUZZLE 01</span>
       </div>
-      <div class="board-wrap"><canvas id="board" aria-label="Seven by seven light-routing puzzle. Tap a mirror to rotate it."></canvas></div>
-      <div class="status-row">
-        <span id="status-dot" class="status-dot" aria-hidden="true"></span>
-        <p id="status" role="status" aria-live="polite">Tap a mirror to change its angle.</p>
+      <div class="legend" aria-label="Board symbols">
+        <span><i class="swatch current"></i>Current</span>
+        <span><i class="swatch gate"></i>Turn gate</span>
+        <span><i class="swatch rock"></i>Rock</span>
+        <span><i class="swatch dock"></i>Dock</span>
       </div>
+      <div class="board-wrap"><canvas id="board" aria-label="Seven by seven harbor grid. Tap a gate to rotate it and redirect the current."></canvas></div>
+      <div class="status-row"><span id="status-dot" class="status-dot"></span><p id="status" role="status" aria-live="polite">Rotate a gate to redirect the current.</p></div>
       <div class="actions">
-        <button id="reset" class="button button-secondary" type="button">Reset puzzle</button>
-        <button id="hint" class="button button-quiet" type="button">How to play</button>
+        <button id="reset" class="button primary" type="button">Reset route</button>
+        <button id="howto" class="button secondary" type="button" aria-expanded="false" aria-controls="instructions">How to play</button>
       </div>
-      <p id="hint-text" class="hint-text" hidden>Each mirror turns the beam by 90°. Guide the light around the blocked tile until it reaches the receiver.</p>
+      <p id="instructions" class="instructions" hidden>Tap any of the four gates to turn it. Each gate bends the current by 90 degrees. Guide the water around the rock and into the dock. The boat follows the current when the route is complete.</p>
     </section>
-    <footer><span>AN ORIGINAL PUZZLE BY YZAE OFFICIAL</span><span>BUILT FOR THE CURIOUS</span></footer>
+    <footer><span>ONE HARBOR · ONE CURRENT · MANY ROUTES</span><span>TIDEGLASS</span></footer>
   </main>
 </body>
 </html>
