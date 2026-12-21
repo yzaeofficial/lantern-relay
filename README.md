@@ -1,39 +1,38 @@
 # Lantern Relay
 
-A small, original 2D light-routing puzzle game prototype built with Godot and GDScript.
+An original 2D light-routing puzzle game, with a Godot project and a lightweight browser edition.
 
-## Current status
+## Play in a browser
 
-**Prototype 0.1 — implementation started; runtime verification pending.**
+The browser edition lives in `web/` and is designed for touch screens and mouse input. It uses plain HTML, CSS, JavaScript, and Canvas with no runtime dependencies.
 
-The first build contains one 7 by 7 puzzle. Rotate four mirrors to route light from the source to the receiver. A blocked tile prevents the direct route.
+For Vercel, import this repository and use:
+- Framework preset: **Other**
+- Build command: leave empty
+- Output directory: `web`
+- Install command: leave empty
 
-## Controls
+The repository also includes `vercel.json` with the static output directory configured.
 
-- Touch: tap a mirror to rotate it.
-- Mouse: left-click a mirror to rotate it.
-- Reset: tap or click the reset button.
+## Godot project
 
-## Run
+The native project is in the repository root:
+- `project.godot` — Godot configuration.
+- `scenes/main.tscn` — main scene.
+- `scripts/game.gd` — board, drawing, input, and beam simulation.
+- `docs/PROTOTYPE-0.1.md` — mechanics and acceptance criteria.
+- `docs/DEVELOPMENT-WORKFLOW.md` — applied engineering and debugging workflow.
 
-1. Install a compatible Godot 4 editor.
-2. Import this repository folder as a Godot project.
-3. Open and run the main scene at scenes/main.tscn.
+Import the repository root as a Godot 4 project and run `scenes/main.tscn`.
 
-The Android editor is experimental. Test project import, responsiveness, and APK export on the target phone before treating this toolchain as verified.
+## Current scope
 
-## Project structure
-
-- project.godot — project and renderer configuration.
-- scenes/main.tscn — main scene.
-- scripts/game.gd — board, drawing, input, and beam simulation.
-- docs/PROTOTYPE-0.1.md — mechanics and acceptance criteria.
-- docs/DEVELOPMENT-WORKFLOW.md — applied engineering and debugging workflow.
+The first playable puzzle is a 7 by 7 board. Rotate four mirrors to route light from the source to the receiver while avoiding a blocked tile. Reset restores the starting arrangement.
 
 ## Engineering references
 
-This project uses the separate AI-Game-Dev-Skill repository as a source of development workflows. See docs/DEVELOPMENT-WORKFLOW.md.
+Development workflows are informed by the separate [AI-Game-Dev-Skill](https://github.com/yzaeofficial/AI-Game-Dev-Skill) repository. See `docs/DEVELOPMENT-WORKFLOW.md`.
 
-## Verification
+## Verification status
 
-No Godot runtime is available in the current coding environment. The project has not yet been imported, executed, or exported on Android. Those checks remain open.
+The beam-routing logic has been checked with a separate simulation: the initial arrangement does not reach the receiver, while the intended mirror arrangement does. The browser code has been committed but still needs browser testing. Godot import, scene execution, Android export, and PC builds remain unverified.
