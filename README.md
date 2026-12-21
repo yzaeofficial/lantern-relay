@@ -1,38 +1,38 @@
-# Lantern Relay
+# TIDEGLASS
 
-An original 2D light-routing puzzle game, with a Godot project and a lightweight browser edition.
+A mobile-first harbor routing puzzle. Rotate the harbor gates to bend the current around obstacles and guide a cargo boat into the dock.
 
 ## Play in a browser
 
-The browser edition lives in `web/` and is designed for touch screens and mouse input. It uses plain HTML, CSS, JavaScript, and Canvas with no runtime dependencies.
+The playable browser prototype is in `web/`. It uses HTML, CSS, JavaScript, and Canvas with no runtime dependencies. Controls support touch and mouse input.
 
-For Vercel, import this repository and use:
+For Vercel:
 - Framework preset: **Other**
 - Build command: leave empty
 - Output directory: `web`
 - Install command: leave empty
 
-The repository also includes `vercel.json` with the static output directory configured.
+The repository includes `vercel.json` with the static output directory configured.
 
-## Godot project
+## Prototype scope
 
-The native project is in the repository root:
-- `project.godot` — Godot configuration.
-- `scenes/main.tscn` — main scene.
-- `scripts/game.gd` — board, drawing, input, and beam simulation.
-- `docs/PROTOTYPE-0.1.md` — mechanics and acceptance criteria.
-- `docs/DEVELOPMENT-WORKFLOW.md` — applied engineering and debugging workflow.
+The first puzzle uses a 7 × 7 harbor grid:
+- One current source and one destination dock.
+- Four rotatable gates that turn the current by 90 degrees.
+- One rock that blocks the route.
+- A reset control and brief instructions.
+- A cargo boat marker that reaches the dock when the current connects the route.
 
-Import the repository root as a Godot 4 project and run `scenes/main.tscn`.
+The prototype deliberately uses original Canvas drawing and no external assets or packages. The first milestone is to verify the puzzle logic and touch interaction before adding more levels, art, sound, or progression.
 
-## Current scope
+## Development and debugging
 
-The first playable puzzle is a 7 by 7 board. Rotate four mirrors to route light from the source to the receiver while avoiding a blocked tile. Reset restores the starting arrangement.
-
-## Engineering references
-
-Development workflows are informed by the separate [AI-Game-Dev-Skill](https://github.com/yzaeofficial/AI-Game-Dev-Skill) repository. See `docs/DEVELOPMENT-WORKFLOW.md`.
+Use the evidence-first workflow in [AI-Game-Dev-Skill](https://github.com/yzaeofficial/AI-Game-Dev-Skill), especially its game-debugging skill:
+- Reproduce the exact behavior before changing code.
+- Trace the first state divergence and test one hypothesis at a time.
+- Make the smallest root-cause fix and add a regression check.
+- Report browser/device checks accurately.
 
 ## Verification status
 
-The beam-routing logic has been checked with a separate simulation: the initial arrangement does not reach the receiver, while the intended mirror arrangement does. The browser code has been committed but still needs browser testing. Godot import, scene execution, Android export, and PC builds remain unverified.
+The source is designed for modern mobile browsers and desktop browsers. Runtime behavior still requires a real browser playtest, including gate taps, reset, narrow-screen layout, and the win condition. Do not treat a successful Vercel build as proof that gameplay has been verified.
